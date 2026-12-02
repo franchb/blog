@@ -81,4 +81,4 @@ printf 'rybrybb\n' | lake exe day02 2        # 38
 printf 'rybrybo\n' | lake exe day02 2        # 37
 ```
 
-That same arithmetic checks my puzzle answer. My 1,078 instructions include orange, so the last rank is one. The greedy run travels $6\times1078-5=6463$ waypoints. The proof note walks through both parts, including the induction that connects individual legal moves to the endpoint the executable prints. [Three-page proof note](https://github.com/franchb/advent-of-code-2026/blob/main/Day02/article.pdf)
+That same arithmetic checks my puzzle answer. My 1,078 instructions include orange, so the last rank is one. The greedy run travels $6\times1078-5=6463$ waypoints. The proof note walks through both parts, including the induction that connects individual legal moves to the endpoint the executable prints. [Three-page proof note](https://raw.githubusercontent.com/franchb/advent-of-code-2026/main/Day02/article.pdf)
