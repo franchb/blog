@@ -20,8 +20,6 @@ The catch is shared memory. SQLite's WAL mode assumes every connection sees one 
 
 This post follows that bug from the [issue I filed (#404)](https://github.com/ncruces/go-sqlite3/issues/404), through [my fix (#405)](https://github.com/ncruces/go-sqlite3/pull/405), to [the fix that shipped (#413)](https://github.com/ncruces/go-sqlite3/pull/413), and explains why the maintainer's version was the better one to merge.
 
-## Table of contents
-
 ## Why I cared
 
 I run go-sqlite3 in a production service, and some of its deployments are on Windows. The appeal is exactly the no-cgo part: one static Go binary, cross-compiled, with no C toolchain in the build and no DLL to ship. A corrupted SQLite file in that setting means restoring from the last backup and losing every write since. So when a stress test of our write path came back with `database disk image is malformed` on Windows only, I stopped what I was doing and went looking.

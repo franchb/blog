@@ -20,8 +20,6 @@ The trick would work. I still wouldn't ship it today, and most of my reasons hav
 
 > **Update, the same evening:** I built the library this post ends by asking for: [franchb/go-pcre2](https://github.com/franchb/go-pcre2). Benchmarks, and what I got wrong on the way, are in the [last section](#update-so-i-built-it). The next morning I built both items on its roadmap, first decided not to merge them, then did; [the details](#two-roadmap-items-built-and-merged). Fuzzing came [after that](#fuzzing-in-ci).
 
-## Table of contents
-
 ## I had the wasm2go part wrong
 
 I started drafting this post in April. Back then wasm2go looked like a side project: one maintainer, one serious consumer (his own go-sqlite3), very few tags. The draft said it wasn't production material and recommended running PCRE2 as a `.wasm` blob under [wazero](https://github.com/tetratelabs/wazero) instead, the way [wasilibs/go-re2](https://github.com/wasilibs/go-re2) did.

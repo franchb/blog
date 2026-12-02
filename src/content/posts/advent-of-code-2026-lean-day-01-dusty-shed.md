@@ -14,8 +14,6 @@ Delete one line containing `76` from the Day 1 example and my solver gives up on
 
 I’m doing Advent of Code 2026 in Lean 4. For each puzzle I want a program I can run and a precise statement about what its answer means. For the first one, _Dusty Shed_, the interesting part of that statement fits inside a single inequality. [Day 1 puzzle](https://adventofcode.com/2026/day/1)
 
-## Table of contents
-
 ## One missing container
 
 Each line of the input is a container ID. Part 1 asks for the product of the three most common IDs. Part 2 asks for the same calculation using the three least common. Here are all 21 containers in the example, counted and sorted.

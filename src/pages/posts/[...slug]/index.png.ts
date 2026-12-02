@@ -4,6 +4,7 @@ import { fontData, experimental_getFontFileURL } from "astro:assets";
 import satori from "satori";
 import sharp from "sharp";
 import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
+import { postFilter } from "@/utils/postFilter";
 import { getPostSlug } from "@/utils/getPostPaths";
 import {
   OG_HEIGHT,
@@ -22,7 +23,7 @@ export async function getStaticPaths() {
   }
 
   const posts = await getCollection("posts").then(p =>
-    p.filter(({ data }) => !data.draft && !data.ogImage)
+    p.filter(post => postFilter(post) && !post.data.ogImage)
   );
 
   return posts.map(post => ({
@@ -71,7 +72,7 @@ export const GET: APIRoute = async ({ props, url }) => {
       readingMinutes: readingMinutes(post.body ?? ""),
       host: new URL(config.site.url).hostname,
       hero,
-    }) as unknown as Parameters<typeof satori>[0],
+    }),
     {
       width: OG_WIDTH,
       height: OG_HEIGHT,

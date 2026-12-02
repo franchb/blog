@@ -26,6 +26,7 @@ export default defineAstroPaperConfig({
       enabled: false,
     },
     search: "pagefind",
+    toc: true,
   },
   socials: [
     {

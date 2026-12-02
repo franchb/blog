@@ -26,8 +26,6 @@ The connecting idea is **inheritance**. What can one generation leave another wh
 
 This is a journey through films and history, not a claim to have decoded the director's symbols. Where an artistic influence is documented, I say so; where I am making a comparison, I treat it as a comparison.
 
-## Table of contents
-
 ## The tree: _The Sacrifice_ (1986)
 
 A father and his young son plant a dead tree. The father tells a story about an old monk, Pamve, who planted a barren tree on a hillside and told his young disciple to water it every day until it came back to life. The disciple obeyed without knowing whether it would ever matter, and after three years the tree revived. This seemingly futile action will return at the end of Tarkovsky's final film.
