@@ -14,8 +14,6 @@ The two blue instructions in `obbvb` look redundant. Delete the second one and t
 
 On Day 1 I needed a strict inequality to decide who got third place. On Day 2 the word doing that work is _next_. The robot starts on red. The track repeats red, orange, yellow, green, blue, violet, and every instruction sends it to the **next** waypoint of the requested color. [Day 1 in Lean](https://franchb.com/posts/advent-of-code-2026-lean-day-01-dusty-shed/) · [Day 2 puzzle](https://adventofcode.com/2026/day/2)
 
-## Table of contents
-
 ## The blue waypoint under the wheels
 
 Number the track from zero. Blue appears at positions 4, 10, 16, and so on. In the public example, `o` takes the robot to position 1 and the first `b` takes it to 4. For the second `b`, position 4 has to be excluded. The next blue is at 10. Violet is one step farther, at 11, and the final blue is at 16.

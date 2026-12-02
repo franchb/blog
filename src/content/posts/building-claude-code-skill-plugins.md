@@ -16,8 +16,6 @@ I have been working with [fp-go/v2](https://github.com/IBM/fp-go) a lot lately �
 
 I wanted Claude Code to just _know_ all of this. So I built [fp-go-skill](https://github.com/franchb/fp-go-skill) — a Claude Code skill plugin that gives the assistant native understanding of functional programming patterns in Go. This post walks through how I built it, and how you can build one yourself.
 
-## Table of contents
-
 ## What is a skill plugin?
 
 A skill plugin is a collection of structured Markdown files and a JSON manifest that gives Claude Code domain expertise. When installed, it activates automatically when relevant imports or patterns are detected in the user's project — no manual prompting needed.

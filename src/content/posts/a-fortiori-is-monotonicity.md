@@ -17,8 +17,6 @@ I ran into this phrase in a Claude Code session. We were planning a feature with
 
 ![A toga-clad teacher at a blackboard points to steps labelled A, B, C with φ(A), φ(B), φ(C) rising under "a ≤ b" and "Monotone φ", a Lean snippet ending in "exact hφ h", and a "Careful!" panel showing the inference failing without the right order or monotonicity — with candle, forge, 50 kg ≤ 100 kg, and seedling ≤ plant examples below.](../../assets/images/a-fortiori.png)
 
-## Table of contents
-
 ## What the phrase actually says
 
 _A fortiori_ is Latin — literally "from the stronger," elliptical for _a fortiori ratione_, "by the stronger reason." An a-fortiori argument says: the conclusion already holds in some case, and the case you actually care about is _more_ of whatever made it hold, so it holds **all the more**. English glosses it as "even more so" or "how much more."

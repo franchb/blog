@@ -39,11 +39,13 @@ export type OgPostInput = {
 type Style = Record<string, string | number>;
 type Child = OgNode | string;
 export type OgNode = {
+  key: null;
   type: string;
   props: { style?: Style; children?: Child | Child[]; [k: string]: unknown };
 };
 
 const h = (type: string, style: Style, children?: Child | Child[]): OgNode => ({
+  key: null,
   type,
   props: { style, children },
 });
@@ -155,6 +157,7 @@ function splitLayout(
   const layers: Child[] = [
     h("div", { position: "absolute", top: 0, right: 0, display: "flex" }, [
       {
+        key: null,
         type: "img",
         props: {
           src: p.hero.dataUri,
