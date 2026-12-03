@@ -44,7 +44,7 @@
     "@types/lodash.kebabcase": "^4.1.9",
     "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^10.15.0",
-    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-astro": "^3.2.3",
     "pagefind": "^1.6.0",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
