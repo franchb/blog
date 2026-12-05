@@ -29,10 +29,10 @@ After one press on the example keypad, the only possible displays are 0 and 9. F
 
 Four of these displays are new. Division rounds down, and backspace on a one-digit number returns to zero. At this point I know exactly which six values can still serve as the starting point for my third press.
 
-I keep a set $B_k$ for each press budget $k$. Write $f_a(x)$ for the result of pressing button $a$ at display $x$, and $K$ for the keypad. To extend the budget by one, I keep the displays I already had and add the results of pressing any button on each of them.
+I keep a set $B_k$ for each press budget $k$. Before the first press it contains only zero. Write $f_a(x)$ for the result of pressing button $a$ at display $x$, and $K$ for the keypad. To extend the budget by one, I keep the displays I already had and add the results of pressing any button on each of them.
 
 $$
-B_0=\{0\}, \qquad B_{k+1}=B_k\cup\bigcup_{a\in K} f_a[B_k].
+B_{k+1}=B_k\cup\bigcup_{a\in K} f_a[B_k].
 $$
 
 The first term lets me stop early. A microwave with only an append-two button makes this easy to see. With up to three presses I can reach 0, 2, 22, and 222. Keeping only the endpoints of exactly three presses would leave me with 222 alone.
