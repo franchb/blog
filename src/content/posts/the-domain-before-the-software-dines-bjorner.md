@@ -12,13 +12,7 @@ tags:
 description: "Meeting Dines Bjørner, and the order he has argued for since Vienna: describe the domain, then the requirements, and only then the software."
 ---
 
-I met [Dines Bjørner](https://en.wikipedia.org/wiki/Dines_Bj%C3%B8rner). I want the opening of this essay to be that meeting.
-
-<!-- [TODO Ilya: add your own memory of the meeting: when, what event, what he said] -->
-
-> **[TODO Ilya: add your own memory of the meeting: when, what event, what he said]**
->
-> When it was, which event it belonged to, and what he said. Those three things are missing on purpose.
+I met [Dines Bjørner](https://en.wikipedia.org/wiki/Dines_Bj%C3%B8rner) in person at [ISP RAS Open](https://www.isprasopen.ru/) in 2026, the annual open conference of the Ivannikov Institute for System Programming of the Russian Academy of Sciences, in Moscow, where he was an invited guest. He told me that he first visited Moscow in 1978. He told me that he loves Russia and the Russian language and culture, and that he hopes Russia will return to dialogue with the West.
 
 <figure>
 
@@ -27,7 +21,7 @@ I met [Dines Bjørner](https://en.wikipedia.org/wiki/Dines_Bj%C3%B8rner). I want
 <figcaption>With Dines Bjørner.</figcaption>
 </figure>
 
-Until that note is a paragraph, this essay does not guess at them. No date, no name of a meeting, no quotation. What I can write is why meeting him mattered before I had a story to tell about it, and why his work is the part of formal methods I keep skipping in the tools I actually build.
+What I can write is why meeting him at ISP RAS Open mattered, and why his work is the part of formal methods I keep skipping in the tools I actually build.
 
 He was born in Odense on 4 October 1937. He took an MSc in electronics engineering from the Technical University of Denmark in 1962 and a PhD in computer science there in 1969. He joined IBM in March 1962 and stayed until 31 August 1975: Stockholm, San Jose, Menlo Park, then the Vienna Laboratory from 1973 to 1975, in those years directed by Heinz Zemanek. After IBM he was a guest professor at the University of Copenhagen for the academic year 1975–76, and from 1 September 1976 until 30 March 2007 he was professor of computing science at DTU. The dates are the ones on [his DTU biography](https://www.imm.dtu.dk/~dibj/node8.html) and [his formal CV](https://www.imm.dtu.dk/~dibj/biography/biography.html). I am not decorating them.
 
@@ -119,7 +113,7 @@ When the system is concurrent, the state machine is the object. The method on th
 
 When I am teaching an agent a library, the skill file has to be a domain description of that library. The types that exist. The laws that hold. The tools the skill is allowed to touch. A prompt that says only what I want built next is the second panel of the triptych, and the first panel is blank. The agent will write the blank in anyway.
 
-And when I do not have the domain description, the honest output is the gap, written down, in the same way this essay still has a gap at the top. I met him. I have not yet written when, or what he said. The method he has spent the decades since Vienna on is, among other things, a discipline for noticing that a description is missing, and for refusing to start the next phase as though it were already there.
+And when I do not have the domain description, the honest output is the gap, written down. I met him at ISP RAS Open. The method he has spent the decades since Vienna on is, among other things, a discipline for noticing that a description is missing, and for refusing to start the next phase as though it were already there.
 
 ## Sources and further reading
 
