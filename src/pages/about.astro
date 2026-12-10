@@ -34,3 +34,22 @@ const { Content } = await render(about);
 
   <Footer />
 </Layout>
+
+<style>
+  /*
+    The figure lives in about.md so the pages collection optimizes it the
+    same way post images are optimized. A 3:4 portrait at column width
+    (max-w-3xl) is taller than a typical viewport, so cap the display size
+    here. The class is only used on this page.
+  */
+  :global(#main-content figure.portrait) {
+    max-width: min(100%, 22rem);
+    margin-inline: auto;
+  }
+
+  :global(#main-content figure.portrait img) {
+    width: 100%;
+    height: auto;
+    margin-block: 0;
+  }
+</style>
