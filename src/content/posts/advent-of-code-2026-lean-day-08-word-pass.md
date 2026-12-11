@@ -71,17 +71,18 @@ The proof follows a letter through a single extension. An index in the old prefi
 ```lean
 theorem part2_spec
     (positive : 0 < start) :
-    part2 seed start width =
-      part1 seed
-        (start + passwordShift)
-        width
+  part2 seed start width =
+    part1 seed
+      (start + passwordShift)
+      width
 ```
 
 On my input the shift puts the start at `100000000001529`. The sixteen lookups spell **`gnfwrrncvgnfrpvg`**. To replay both public answers, pass the same example file to each part. [Example and executable][day8] · [Worked proof (PDF)][paper]
 
 ```sh
-lake exe day08 1 < Day08/example.txt
-lake exe day08 2 < Day08/example.txt
+input=Day08/example.txt
+lake exe day08 1 < "$input"
+lake exe day08 2 < "$input"
 ```
 
 [puzzle]: https://adventofcode.com/2026/day/8
