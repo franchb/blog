@@ -13,6 +13,18 @@ const posts = defineCollection({
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
       title: z.string(),
+      shortTitle: z.string().optional(),
+      /** The most recent published post with a cover leads the home page. */
+      cover: z
+        .object({
+          label: z.string(),
+          summary: z.string(),
+          image: image(),
+          alt: z.string(),
+          caption: z.string(),
+          credit: z.string(),
+        })
+        .optional(),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),

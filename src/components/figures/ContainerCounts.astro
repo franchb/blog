@@ -1,0 +1,88 @@
+---
+import Proof from "./Proof.astro";
+const ids = [55, 45, 78, 76, 43, 57];
+---
+
+<Proof id="container-counts" title="Who gets third place?">
+  <div class="counts">
+    <label>
+      <input class="sr-only" type="checkbox" />
+      <span class="choice">
+        <span class="initial">Remove one 76</span>
+        <span class="tied">Restore the 76</span>
+      </span>
+    </label>
+    <div class="chart" aria-hidden="true">
+      {ids.map((id, i) => (
+        <div class:list={["bar", { boundary: id === 76 || id === 78 }]}>
+          <span class="value">
+            {id === 76 ? (
+              <>
+                <span class="initial">4</span>
+                <span class="tied">3</span>
+              </>
+            ) : (
+              i + 1
+            )}
+          </span>
+          {Array.from({ length: i + 1 }, (_, j) => (
+            <span class:list={["unit", { extra: id === 76 && j === 0 }]}></span>
+          ))}
+          <span class="id">{id}</span>
+        </div>
+      ))}
+    </div>
+    <div role="status">
+      <span class="initial">
+        76 occurs four times and 78 occurs three times. Each belongs to a
+        different group of three.
+      </span>
+      <span class="tied">
+        76 and 78 now occur three times each. Either could take third place in
+        either group.
+      </span>
+    </div>
+  </div>
+</Proof>
+
+<style>
+  .counts:not(:has(input:checked)) .tied,
+  .counts:has(input:checked) .initial,
+  .counts:has(input:checked) .extra {
+    display: none;
+  }
+  .chart {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-items: end;
+    column-gap: clamp(0.4rem, 2vw, 1.2rem);
+    margin-block: 1rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  .bar {
+    display: grid;
+    gap: 3px;
+  }
+  .unit {
+    height: 1.125rem;
+    background: var(--ice);
+    border-radius: 2px;
+  }
+  .id {
+    padding-top: 0.35rem;
+  }
+  .boundary {
+    color: var(--gold);
+  }
+  .boundary .unit {
+    background: currentColor;
+  }
+  .value {
+    padding-bottom: 0.25rem;
+  }
+  [role="status"] {
+    min-height: 3em;
+  }
+</style>

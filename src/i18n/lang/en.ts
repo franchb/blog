@@ -6,7 +6,8 @@ export default {
     posts: "Posts",
     tags: "Tags",
     about: "About",
-    archives: "Archives",
+    archives: "Archive",
+    series: "Series",
     search: "Search",
   },
   post: {
@@ -31,8 +32,8 @@ export default {
   home: {
     socialLinks: "Social Links",
     featured: "Featured",
-    recentPosts: "Recent Posts",
-    allPosts: "All Posts",
+    recentPosts: "Recent writing",
+    allPosts: "All posts",
   },
   footer: {
     copyright: "Copyright",
@@ -48,7 +49,7 @@ export default {
     postsTitle: "Posts",
     postsDesc: "All the articles I've posted.",
 
-    archivesTitle: "Archives",
+    archivesTitle: "Archive",
     archivesDesc: "All the articles I've archived.",
 
     searchTitle: "Search",
@@ -59,7 +60,7 @@ export default {
     skipTableOfContents: "Skip table of contents",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    toggleTheme: "Toggle theme",
+    toggleTheme: "Dark mode",
     searchPlaceholder: "Search posts...",
     noResults: "No results found",
     goToPreviousPage: "Go to previous page",

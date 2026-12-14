@@ -1,5 +1,13 @@
 ---
 title: "The House, the Father, and the Tree: Following Tarkovsky Through Time"
+shortTitle: "The House, the Father, and the Tree"
+cover:
+  label: Film essay
+  summary: Following Tarkovsky through time, from his father’s poetry to the last scene of The Sacrifice.
+  image: ../../assets/images/tarkovsky/tarkovsky-moscow-1980-baldin.jpg
+  alt: Andrei Tarkovsky in a knitted hat on a Moscow street
+  caption: Andrei Tarkovsky, Moscow, 1980
+  credit: Boris Baldin, CC BY-SA 4.0
 author: franchb
 pubDatetime: 2026-10-21T18:30:00Z
 featured: false

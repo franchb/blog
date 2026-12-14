@@ -10,6 +10,8 @@ tags:
 description: "A password starts 100 trillion letters farther into a growing word. Six reflections take its first letter back to a five-letter seed."
 ---
 
+import WordReflections from "@/components/figures/WordReflections.astro";
+
 The public example starts with `abcde`. Part 2 asks for eight letters beginning at position `100000000000060`. The first one turns out to be the `e` at the end of the seed. It takes six steps to get from that enormous position back to the letter I can see. [Word Pass puzzle][puzzle] · [Day 7 in Lean][day7]
 
 ## A password across a join
@@ -65,6 +67,8 @@ The strict inequality on the right matters. An index exactly at the next block b
 ## Six reflections for one letter
 
 The puzzle gives a one-based position, so the public Part 2 lookup starts at zero-based index `100000000000059`. Binary search gives $k=14142135$. The block begins at index `99999998250185`, putting the requested letter 1,749,874 places past its start. Reflecting that offset gives index `26534396` in the old word. Repeating the calculation takes me to `12147`, then `258`, `44`, `13`, and finally `4`. There it is, the `e` in `abcde`. Running the same lookup for the other seven indices gives **`edebcaac`**.
+
+<WordReflections />
 
 The proof follows a letter through a single extension. An index in the old prefix keeps its letter. An index in the appended block has the letter at its reflected source in the preceding word. Induction on the stage gives `Stage.get_eq_seedIndex`. Applying that lemma to each index lets Lean state the result as an equality between the two programs, for every positive start. [Random-access solver and proof][lookup]
 

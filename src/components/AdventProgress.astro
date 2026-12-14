@@ -1,0 +1,31 @@
+---
+import { adventDayLink, type AdventNavigation } from "@/utils/adventOfCode";
+import AdventDayLink from "./AdventDayLink.astro";
+
+type Props = { days: AdventNavigation["days"] };
+const links = Astro.props.days.map(day =>
+  adventDayLink(day, Astro.currentLocale)
+);
+---
+
+<div class="flex min-h-11 flex-wrap items-center gap-x-3 text-sm whitespace-nowrap">
+  <output
+    class="text-muted-foreground tabular-nums"
+    data-day-progress
+    data-days={JSON.stringify(links)}
+  ></output>
+  <AdventDayLink
+    class="text-accent py-3 leading-5 underline underline-offset-4 hover:decoration-2"
+    data-continue-reading
+    hidden
+  >
+    Continue reading
+  </AdventDayLink>
+  <span
+    class="font-book text-accent text-base italic"
+    data-series-complete
+    hidden
+  >
+    Series complete
+  </span>
+</div>

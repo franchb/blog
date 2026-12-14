@@ -1,0 +1,126 @@
+---
+import Proof from "./Proof.astro";
+
+const line8 = [
+  { value: 2380, count: 8 },
+  { value: 2381, count: 0 },
+  { value: 2384, count: 16 },
+  { value: 2385, count: 16 },
+];
+const line9 = [
+  line8[2],
+  { value: 2385, count: line8[0].count + line8[3].count },
+];
+---
+
+<Proof id="warehouse-origins" title="Where do the 40 starting locations go?">
+  <fieldset>
+    <legend class="sr-only">
+      Choose where to count the starting locations
+    </legend>
+    <div class="cuts">
+      {[line8, line9].map((groups, index) => (
+        <label>
+          <input
+            class="sr-only"
+            type="radio"
+            name="warehouse-line"
+            checked={index === 0}
+          />
+          <span class="choice">Line {8 + index}</span>
+          <span class="groups">
+            <span class="row labels">
+              <span>Value</span>
+              <span>Starting locations</span>
+            </span>
+            {groups.map(({ value, count }) => (
+              <span class="row proof-meta">
+                <span>{value}</span>
+                <span class="dots" aria-hidden="true">
+                  {Array.from({ length: count }, (_, i) => (
+                    <span
+                      class:list={{
+                        merged: index === 1 && value === 2385 && i < 8,
+                      }}
+                    ></span>
+                  ))}
+                </span>
+                <span>{count}</span>
+              </span>
+            ))}
+            <span class="total proof-meta">
+              {groups.map(g => g.count).join(" + ")} = 40
+            </span>
+            <span>
+              {index === 0
+                ? "No starting location reaches 2381. What happens to the eight that reach 2380?"
+                : "The eight from 2380 join the sixteen at 2385. Each starting location still counts once."}
+            </span>
+          </span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+</Proof>
+
+<style>
+  .cuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 0.6rem;
+  }
+  label {
+    display: contents;
+  }
+  input:not(:checked) ~ .groups {
+    display: none;
+  }
+  .groups {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: grid;
+    gap: 0.8rem;
+    pointer-events: none;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 4ch 1fr 2ch;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .row > :last-child {
+    text-align: end;
+  }
+  .labels {
+    font-size: 0.875rem;
+    color: var(--ice);
+  }
+  .labels > :last-child {
+    grid-column: 2/-1;
+  }
+  .dots {
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    gap: 0.22rem;
+  }
+  .dots span {
+    background: var(--gold);
+    border-radius: 50%;
+    aspect-ratio: 1;
+    max-width: 0.9rem;
+  }
+  .dots .merged {
+    background: var(--ice);
+    border-radius: 2px;
+  }
+  .total {
+    border-top: 1px solid var(--line);
+    padding-top: 0.75rem;
+    color: var(--gold);
+  }
+  @media (width<36rem) {
+    .dots {
+      grid-template-columns: repeat(12, 1fr);
+    }
+  }
+</style>

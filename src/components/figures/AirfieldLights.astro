@@ -1,0 +1,133 @@
+---
+import Proof from "./Proof.astro";
+const lights = [4, 9, 2, 1, 6, 5, 3, 8, 7];
+---
+
+<Proof id="airfield-lights" title="Locate a light from two corners">
+  <airfield-lights class="proof-split">
+    <div class="grid-map" role="group" aria-label="Choose a light">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path class="wires" d="M0 0H100V100H0Z M0 50H100 M50 0V100" />
+        <path data-left></path>
+        <path data-right></path>
+      </svg>
+      {lights.map((n, i) => (
+        <button
+          type="button"
+          aria-label={`Light ${n}`}
+          style={`left:${(i % 3) * 50}%;top:${Math.floor(i / 3) * 50}%`}
+        >
+          {n}
+        </button>
+      ))}
+    </div>
+    <div>
+      <div>Choose a light to follow both paths.</div>
+      <div class="distances proof-meta">
+        <span>From 4</span>
+        <span data-a></span>
+        <span>From 2</span>
+        <span data-b></span>
+      </div>
+      <div role="status"></div>
+    </div>
+  </airfield-lights>
+</Proof>
+
+<script>
+  class AirfieldLights extends HTMLElement {
+    connectedCallback() {
+      const lights = this.querySelectorAll("button");
+      const draw = (i: number) => {
+        const x = i % 3,
+          y = Math.floor(i / 3);
+        // Approach from different sides so the two paths never share a wire.
+        this.querySelector("[data-left]")!.setAttribute(
+          "d",
+          `M0 0V${50 * y}H${50 * x}`
+        );
+        this.querySelector("[data-right]")!.setAttribute(
+          "d",
+          `M100 0V${50 * y}H${50 * x}`
+        );
+        const a = x + y,
+          b = 2 - x + y;
+        this.querySelector("[data-a]")!.textContent = `a = ${a}`;
+        this.querySelector("[data-b]")!.textContent = `b = ${b}`;
+        lights.forEach((btn, j) =>
+          btn.setAttribute("aria-pressed", String(i === j))
+        );
+        this.querySelector("[role=status]")!.textContent =
+          `Light ${lights[i].textContent} is at (${(a - b + 2) / 2}, ${(a + b - 2) / 2}).` +
+          (a === 2 && b === 2
+            ? " Only the center is two wires from both corners."
+            : "");
+      };
+      lights.forEach((btn, i) => (btn.onclick = () => draw(i)));
+      draw(4);
+    }
+  }
+  customElements.define("airfield-lights", AirfieldLights);
+</script>
+
+<style>
+  .grid-map {
+    position: relative;
+    aspect-ratio: 1;
+    width: min(12rem, 100% - 3.5rem);
+    margin: 1.65rem auto;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-width: 1.6;
+  }
+  .wires {
+    stroke: var(--line);
+  }
+  [data-left] {
+    stroke: var(--gold);
+  }
+  [data-right] {
+    stroke: white;
+    stroke-dasharray: 3 2;
+  }
+  .grid-map button {
+    position: absolute;
+    translate: -50% -50%;
+    background: var(--blue);
+    border-radius: 50%;
+    color: white;
+    border: 2px solid var(--ice);
+  }
+  .grid-map button[aria-pressed="true"] {
+    background: var(--gold);
+    color: var(--blue);
+    border-color: var(--gold);
+  }
+  .distances {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+    padding-block: 0.8rem;
+    border-block: 1px solid var(--line);
+  }
+  .distances span:nth-child(odd)::before {
+    content: "";
+    display: inline-block;
+    width: 2rem;
+    margin-right: 0.625rem;
+    vertical-align: middle;
+    border-top: 3px dashed white;
+  }
+  .distances span:first-child::before {
+    border-top: 3px solid var(--gold);
+  }
+  [role="status"] {
+    min-height: 3em;
+  }
+</style>

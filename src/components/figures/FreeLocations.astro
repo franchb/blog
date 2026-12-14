@@ -1,0 +1,123 @@
+---
+import Proof from "./Proof.astro";
+---
+
+<Proof id="free-locations" title="Move two points and keep the barrel fixed">
+  <free-locations class="proof-split">
+    <svg
+      viewBox="-20 -20 360 280"
+      role="img"
+      aria-label="A, X and B form a line. The coincident points G and H can move independently of it."
+    >
+      {Array.from({ length: 17 }, (_, i) => (
+        <path d={`M${i * 20} 0v240`} />
+      ))}
+      {Array.from({ length: 13 }, (_, i) => (
+        <path d={`M0 ${i * 20}h320`} />
+      ))}
+      <path d="M40 40L280 200" class="fixed" />
+      <g fill="white">
+        <circle cx="40" cy="40" r="7" />
+        <text x="40" y="20">
+          A
+        </text>
+        <circle cx="280" cy="200" r="7" />
+        <text x="280" y="230">
+          B
+        </text>
+      </g>
+      <g fill="var(--gold)">
+        <circle cx="160" cy="120" r="9" />
+        <text x="160" y="99">
+          X
+        </text>
+      </g>
+      <g data-point transform="translate(80 180)">
+        <circle
+          r="14"
+          fill="none"
+          stroke="white"
+          stroke-width="3"
+          stroke-dasharray="5 3"
+        />
+        <circle r="4" fill="white" />
+      </g>
+    </svg>
+    <div>
+      <div class="proof-meta">
+        <span aria-hidden="true"></span>G = H = <output>(4, 3)</output>
+      </div>
+      <label>
+        Horizontal position <input type="range" min="0" max="16" value="4" />
+      </label>
+      <label>
+        Vertical position <input type="range" min="0" max="12" value="3" />
+      </label>
+      <button type="button">Reset</button>
+    </div>
+  </free-locations>
+  <div class="summary">
+    G and H share a location. Only A and the offset determine the barrel at X =
+    (8, 6).
+  </div>
+</Proof>
+
+<script>
+  class FreeLocations extends HTMLElement {
+    connectedCallback() {
+      const [x, y] = this.querySelectorAll("input");
+      const draw = () => {
+        this.querySelector("[data-point]")!.setAttribute(
+          "transform",
+          `translate(${20 * x.valueAsNumber} ${240 - 20 * y.valueAsNumber})`
+        );
+        this.querySelector("output")!.value = `(${x.value}, ${y.value})`;
+      };
+      this.oninput = draw;
+      this.querySelector("button")!.onclick = () => {
+        x.value = x.defaultValue;
+        y.value = y.defaultValue;
+        draw();
+      };
+      draw();
+    }
+  }
+  customElements.define("free-locations", FreeLocations);
+</script>
+
+<style>
+  svg {
+    width: 100%;
+    max-width: 21rem;
+    justify-self: center;
+  }
+  path {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .fixed {
+    stroke: var(--gold);
+    stroke-width: 3;
+  }
+  text {
+    font: 600 21px var(--font-mono);
+    text-anchor: middle;
+  }
+  span {
+    display: inline-block;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 2px dashed white;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+  }
+  label {
+    display: block;
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+  }
+  .summary {
+    margin-top: 1rem;
+  }
+</style>

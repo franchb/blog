@@ -10,6 +10,8 @@ tags:
 description: "Two repairs fit the same circuit board. Following six traces by hand explains why only one can get the ice cream machine running."
 ---
 
+import CircuitTrace from "@/components/figures/CircuitTrace.astro";
+
 Draw a horizontal line in the second row of the public example and the printer can make a perfectly good little loop. Six traces take you back to your pencil mark. There are still 28 traces elsewhere on the board. Whether that's a problem depends on which half of Day 9 you're solving. [Peaceful Parlor puzzle][puzzle] · [Day 8 in Lean][day8]
 
 ## What can the printer draw already?
@@ -64,6 +66,8 @@ L-J#LJ     L-J#LJ
 ```
 
 In A the three loops have lengths 6, 22, and 6. In B the corner in row two sends the walk on through the rest of the board. It takes 34 steps to return. The second row now costs 88,080 µs, and the whole circuit costs **662,985 µs**.
+
+<CircuitTrace />
 
 ## A color that survives every step
 

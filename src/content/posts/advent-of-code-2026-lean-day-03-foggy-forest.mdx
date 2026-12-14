@@ -10,6 +10,8 @@ tags:
 description: "Nine trees make five squares along the grid and a sixth at a tilt. Counting each one exactly once leads from a quarter-turn to a quotient in Lean."
 ---
 
+import ForestSquares from "@/components/figures/ForestSquares.astro";
+
 I can see five squares in these nine trees by following the rows and columns. Four small squares meet at the center, and a large one surrounds them. To find the sixth, put a finger on A and trace A, B, C, D. The letters mark trees just like the hashes.
 
 ```text
@@ -21,6 +23,8 @@ D..#..B
 .......
 #..C..#
 ```
+
+<ForestSquares />
 
 That sixth square is the change from Part 1 to Part 2 of _Foggy Forest_. Part 1 asks for axis-aligned squares with trees at all four corners. Part 2 allows any rotation. Extra trees along an edge or inside a square are fine, which is why the tree in the middle can belong to four small squares and sit inside two larger ones. [Day 3 puzzle](https://adventofcode.com/2026/day/3) · [Day 2 in Lean](https://franchb.com/posts/advent-of-code-2026-lean-day-02-fulminating-farmland/)
 

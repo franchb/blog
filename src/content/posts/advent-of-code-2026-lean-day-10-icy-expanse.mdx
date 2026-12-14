@@ -10,6 +10,8 @@ tags:
 description: "Three robots need 8, 8, and 12 moves to reach shelter. Why do they need 21 commands when all three hear every command? Two robots give the lower bound."
 ---
 
+import RobotBroadcast from "@/components/figures/RobotBroadcast.astro";
+
 On command 12, the middle robot reaches its shelter. On command 16, I send it back out. Four commands later only the left robot is safe. One last **down** brings the middle and right robots home together. Why spend 21 broadcasts on three robots when the longest individual route takes only 12 moves? [Icy Expanse puzzle][puzzle] · [Day 9 in Lean][day9]
 
 ## Three paths and two ways to pay
@@ -37,6 +39,8 @@ In broadcast mode I pay once per letter. Every robot tries the same direction. A
 ```text
 RRRRD LLLL DDDD RR UU RR DD
 ```
+
+<RobotBroadcast />
 
 The spaces just make runs of commands easier to read. To see why the word is shortest, erase one `@` with a pencil and turn that square back into floor. The robots are walled off from one another, so erasing one cannot change how the other two respond. I ran the same Lean solver three times.
 

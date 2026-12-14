@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { adventPath, adventSeries, adventTitle } from "@/utils/adventOfCode";
+import config from "@/config";
+import AdventProgress from "./AdventProgress.astro";
+
+type Props = {
+  posts: CollectionEntry<"posts">[];
+  class?: string;
+};
+
+const days = adventSeries(Astro.props.posts);
+const locale = Astro.currentLocale ?? config.site.lang;
+---
+
+{days.length > 0 && (
+  <div
+    class:list={["flex flex-wrap items-center gap-x-5", Astro.props.class]}
+    data-day-controls="summary"
+  >
+    <a
+      class="text-accent inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:decoration-2"
+      href={getRelativeLocaleUrl(locale, adventPath)}
+    >
+      <span class="max-[22rem]:sr-only">Read the series —&nbsp;</span>
+      {adventTitle}
+    </a>
+    <AdventProgress {days} />
+  </div>
+)}
