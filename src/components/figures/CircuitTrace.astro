@@ -1,0 +1,166 @@
+---
+import Proof from "./Proof.astro";
+const repairs = [
+  ["F-7#F7", "L-JFJ|", "F--JFJ", "L--7L7", "F-7L7|", "L-J#LJ"],
+  ["F-7#F7", "L7|FJ|", "FJLJFJ", "L7F7L7", "FJ|L7|", "L-J#LJ"],
+];
+
+// Follow both ports of each trace to partition the board into closed paths.
+// Start in the upper left and go right so the walk matches the article.
+function loops(rows: string[]) {
+  const width = rows[0].length;
+  const cells = rows.join("");
+  const ports: Record<string, number[]> = {
+    F: [1, width],
+    J: [-1, -width],
+    L: [1, -width],
+    "7": [-1, width],
+    "-": [1, -1],
+    "|": [-width, width],
+  };
+  const seen = new Set<number>();
+  const paths: number[][] = [];
+  for (let start = 0; start < cells.length; start++) {
+    if (cells[start] === "#" || seen.has(start)) continue;
+    const path: number[] = [];
+    let current = start;
+    let previous = -1;
+    do {
+      if (seen.has(current)) throw new Error("Circuit crosses a visited trace");
+      path.push(current);
+      seen.add(current);
+      const [a, b] = ports[cells[current]];
+      const next = current + (current + a === previous ? b : a);
+      previous = current;
+      current = next;
+    } while (current !== start);
+    paths.push(path);
+  }
+  return paths;
+}
+const boards = repairs.map(rows => {
+  const paths = loops(rows);
+  const lines = paths.map(path => {
+    const points = path.map(i => `${i % 6},${Math.floor(i / 6)}`);
+    return `M${points.join(" ")}Z`;
+  });
+  return { lines, cells: paths.flat(), steps: paths[0].length };
+});
+---
+
+<Proof id="circuit-trace" title="Does the first loop reach every trace?">
+  <circuit-trace class="proof-split">
+    <svg viewBox="-.55 -.55 6.1 6.1" aria-hidden="true">
+      <rect x="2.65" y="-.35" width=".7" height=".7" rx=".1" />
+      <rect x="2.65" y="4.65" width=".7" height=".7" rx=".1" />
+      {boards.map(({ lines, cells, steps }) => (
+        <g data-board data-steps={steps} data-total={cells.length}>
+          {lines.map(d => (
+            <path d={d} />
+          ))}
+          <path class="walk" d={lines[0]} />
+          {cells.map(i => (
+            <circle cx={i % 6} cy={Math.floor(i / 6)} r=".105" />
+          ))}
+          <circle class="cursor" r=".2" />
+        </g>
+      ))}
+    </svg>
+    <div>
+      <div class="proof-actions" role="group" aria-label="Choose a repair">
+        <button type="button">Repair A</button>
+        <button type="button">Repair B</button>
+      </div>
+      <label class="proof-meta">
+        <span data-step></span>
+        <input type="range" min="0" aria-label="Steps along the first loop" />
+      </label>
+      <div role="status"></div>
+    </div>
+  </circuit-trace>
+</Proof>
+
+<script>
+  class CircuitTrace extends HTMLElement {
+    connectedCallback() {
+      const boards = this.querySelectorAll<SVGGElement>("[data-board]");
+      const choices = this.querySelectorAll("button");
+      const slider = this.querySelector("input")!;
+      let active = 0;
+      const draw = () => {
+        const group = boards[active];
+        const path = group.querySelector<SVGPathElement>(".walk")!;
+        const length = Number(slider.max);
+        const total = Number(group.dataset.total);
+        const step = slider.valueAsNumber;
+        const point = path.getPointAtLength(step);
+        group
+          .querySelector(".cursor")!
+          .setAttribute("transform", `translate(${point.x} ${point.y})`);
+        path.style.strokeDasharray = `${step} ${length}`;
+        this.querySelector("[data-step]")!.textContent =
+          `Step ${step} / ${length}`;
+        this.querySelector("[role=status]")!.textContent =
+          step === length
+            ? length === total
+              ? `Back at the start. All ${total} traces belong to one loop.`
+              : `Back at the start. The other ${total - length} traces are outside this loop.`
+            : `The walk is at row ${point.y + 1}, column ${point.x + 1}. It returns to the start after ${length} steps.`;
+      };
+      const choose = (index: number) => {
+        active = index;
+        boards.forEach(
+          (g, i) => (g.style.display = i === active ? "" : "none")
+        );
+        choices.forEach((btn, i) =>
+          btn.setAttribute("aria-pressed", String(i === active))
+        );
+        slider.max = boards[index].dataset.steps!;
+        slider.value = slider.max;
+        draw();
+      };
+      choices.forEach((btn, i) => (btn.onclick = () => choose(i)));
+      slider.oninput = draw;
+      choose(0);
+    }
+  }
+  customElements.define("circuit-trace", CircuitTrace);
+</script>
+
+<style>
+  svg {
+    width: 100%;
+    max-width: 18rem;
+    justify-self: center;
+  }
+  path {
+    fill: none;
+    stroke: var(--ice);
+    stroke-width: 0.115;
+    stroke-linejoin: round;
+  }
+  rect {
+    fill: #0003;
+    stroke: var(--line);
+    stroke-width: 0.025;
+  }
+  circle {
+    fill: var(--ice);
+  }
+  .walk {
+    stroke: var(--gold);
+    stroke-width: 0.2;
+  }
+  .cursor {
+    fill: var(--gold);
+    stroke: var(--blue);
+    stroke-width: 0.075;
+  }
+  label {
+    display: block;
+    margin-top: 1.25rem;
+  }
+  [role="status"] {
+    min-height: 4.35em;
+  }
+</style>

@@ -1,0 +1,128 @@
+---
+import Proof from "./Proof.astro";
+
+const seed = "abcde";
+// The eight example indices and the triangular products fit exactly in JS integers.
+function trace(index: number) {
+  const chain = [index];
+  while (index >= seed.length) {
+    const offset = index - seed.length;
+    const k = Math.floor((Math.sqrt(8 * offset + 1) - 1) / 2);
+    const r = offset - (k * (k + 1)) / 2;
+    index = 2 * k - r;
+    chain.push(index);
+  }
+  return chain;
+}
+const lookups = Array.from({ length: 8 }, (_, i) => trace(100000000000059 + i));
+---
+
+<Proof id="word-reflections" title="Trace a password letter back to its seed">
+  <fieldset>
+    <legend>Choose a letter in the eight-letter password.</legend>
+    <div class="letters">
+      {lookups.map((chain, i) => {
+        const end = chain[chain.length - 1];
+        return (
+          <label>
+            <input
+              type="radio"
+              class="sr-only"
+              name="password-letter"
+              checked={i === 0}
+              aria-label={`Letter ${i + 1}, ${seed[end]}, ${chain.length - 1} reflections to seed index ${end}`}
+            />
+            <span class="choice">{seed[end]}</span>
+            <span class="journey">
+              <span class="caption">
+                Zero-based index after each reflection
+              </span>
+              <span class="chain proof-meta">
+                {chain.map(n => (
+                  <span>{n}</span>
+                ))}
+              </span>
+              <span class="seed proof-meta">
+                {Array.from(seed, (letter, j) => (
+                  <span class:list={{ match: end === j }}>{letter}</span>
+                ))}
+              </span>
+              <span>
+                {chain.length - 1} reflections lead to index {end} in{" "}
+                <em>abcde</em>.
+              </span>
+            </span>
+          </label>
+        );
+      })}
+    </div>
+  </fieldset>
+</Proof>
+
+<style>
+  .letters {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  label {
+    display: contents;
+  }
+  .choice {
+    width: 100%;
+  }
+  input:not(:checked) ~ .journey {
+    display: none;
+  }
+  .journey {
+    display: grid;
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 0.85rem;
+    margin-top: 0.75rem;
+    pointer-events: none;
+  }
+  .caption {
+    font-size: 0.875rem;
+    color: var(--ice);
+  }
+  .chain,
+  .seed {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .chain span {
+    white-space: nowrap;
+  }
+  .chain span + span::before {
+    content: "→";
+    color: var(--ice);
+    margin-right: 0.35rem;
+  }
+  .chain span:last-child {
+    color: var(--gold);
+  }
+  .seed span {
+    display: grid;
+    place-items: center;
+    height: 2.25rem;
+    width: 2.25rem;
+    background: #ffffff21;
+    border-radius: 0.3rem;
+  }
+  .seed .match {
+    background: var(--gold);
+    color: var(--blue);
+  }
+  @media (width<32rem) {
+    .letters {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .journey {
+      grid-row: 3;
+    }
+  }
+</style>

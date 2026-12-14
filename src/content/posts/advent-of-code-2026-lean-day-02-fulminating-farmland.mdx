@@ -10,6 +10,8 @@ tags:
 description: "A second blue instruction costs a whole lap. That six-step move explains why sorting the colors once solves a robot’s greedy routing puzzle."
 ---
 
+import WaypointTrack from "@/components/figures/WaypointTrack.astro";
+
 The two blue instructions in `obbvb` look redundant. Delete the second one and the robot finishes six waypoints earlier. I like this pair as a test case because a program can land on the right color after every instruction and still get the distance wrong.
 
 On Day 1 I needed a strict inequality to decide who got third place. On Day 2 the word doing that work is _next_. The robot starts on red. The track repeats red, orange, yellow, green, blue, violet, and every instruction sends it to the **next** waypoint of the requested color. [Day 1 in Lean](https://franchb.com/posts/advent-of-code-2026-lean-day-01-dusty-shed/) · [Day 2 puzzle](https://adventofcode.com/2026/day/2)
@@ -26,6 +28,8 @@ Number the track from zero. Blue appears at positions 4, 10, 16, and so on. In t
 | `b`         |           6 |       10 |
 | `v`         |           1 |       11 |
 | `b`         |           5 |       16 |
+
+<WaypointTrack />
 
 I can skip directly to the next waypoint by splitting position $p$ into a lap number $a$ and a phase $s$, so $p=6a+s$ with $0\le s<6$. If the requested phase $c$ is still ahead, I stay on lap $a$. Otherwise I use lap $a+1$.
 

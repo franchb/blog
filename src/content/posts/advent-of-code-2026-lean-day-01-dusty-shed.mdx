@@ -10,6 +10,8 @@ tags:
 description: "Delete one 76 from the Day 1 example and two answers disappear. A small frequency puzzle makes a good first proof in Lean 4."
 ---
 
+import ContainerCounts from "@/components/figures/ContainerCounts.astro";
+
 Delete one line containing `76` from the Day 1 example and my solver gives up on both parts. It can still count every container. It can still sort the IDs. What it can no longer tell me is who gets third place.
 
 I’m doing Advent of Code 2026 in Lean 4. For each puzzle I want a program I can run and a precise statement about what its answer means. For the first one, _Dusty Shed_, the interesting part of that statement fits inside a single inequality. [Day 1 puzzle](https://adventofcode.com/2026/day/1)
@@ -30,6 +32,8 @@ $$
 55 \times 45 \times 78 &= 193050.
 \end{aligned}
 $$
+
+<ContainerCounts />
 
 Now take away that one container labeled 76. Its count drops from four to three, level with 78. For Part 1, 57 and 43 still have their places. Taking 76 as the third factor gives $186276$. Taking 78 gives $191178$. At the smaller end of the table, 55 and 45 qualify, and the last place could go to either 78 or 76.
 

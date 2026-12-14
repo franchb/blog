@@ -1,0 +1,231 @@
+---
+import Proof from "./Proof.astro";
+
+const grid = [
+  "###################",
+  "#@#...#@....#@....#",
+  "#.#.#.#.###.#.#####",
+  "#...#.#.#.#.#.#...#",
+  "#.#####.#.#.#.#.#.#",
+  "#....S#...#S#...#S#",
+  "###################",
+];
+const commands = "RRRRDLLLLDDDDRRUURRDD";
+---
+
+<Proof id="robot-broadcast" title="One broadcast for three robots">
+  <robot-broadcast
+    data-static
+    data-commands={commands}
+    data-columns={grid[0].length}
+  >
+    <div class="key">
+      <span>
+        <i class="robot"></i> Robot
+      </span>
+      <span>
+        <i class="shelter"></i> Shelter
+      </span>
+      <span data-count>Step 0 / {commands.length}</span>
+    </div>
+    <div
+      class="board"
+      style={`--columns: ${grid[0].length}`}
+      role="img"
+      aria-label="Three robots start at the top left of their separate mazes. The shelters are at the bottom right."
+    >
+      {Array.from(grid.join(""), cell => (
+        <span
+          class:list={{
+            wall: cell === "#",
+            robot: cell === "@",
+            shelter: cell === "S",
+          }}
+        ></span>
+      ))}
+    </div>
+    <div class="controls" hidden>
+      <button type="button" data-run>
+        Run
+      </button>
+      <button type="button" data-step>
+        Step
+      </button>
+      <button type="button" data-reset>
+        Reset
+      </button>
+      <span role="status"></span>
+    </div>
+  </robot-broadcast>
+</Proof>
+
+<script>
+  class RobotBroadcast extends HTMLElement {
+    private timer?: number;
+
+    connectedCallback() {
+      const commands = this.dataset.commands!;
+      const width = Number(this.dataset.columns);
+      const moves: Record<string, number> = {
+        L: -1,
+        R: 1,
+        U: -width,
+        D: width,
+      };
+      const names: Record<string, string> = {
+        L: "left",
+        R: "right",
+        U: "up",
+        D: "down",
+      };
+      const board = this.querySelector<HTMLElement>(".board")!;
+      const cells = Array.from(board.children);
+      const start = cells.flatMap((cell, i) =>
+        cell.classList.contains("robot") ? [i] : []
+      );
+      const count = this.querySelector("[data-count]")!;
+      const message = this.querySelector("[role=status]")!;
+      const run = this.querySelector<HTMLButtonElement>("[data-run]")!;
+      const step = this.querySelector<HTMLButtonElement>("[data-step]")!;
+      const reset = this.querySelector<HTMLButtonElement>("[data-reset]")!;
+      let positions = start;
+      let index = 0;
+
+      const draw = () => {
+        const finished = index === commands.length;
+        const safe = positions.filter(i =>
+          cells[i].classList.contains("shelter")
+        ).length;
+        const status = `${safe} of ${start.length} sheltered`;
+        count.textContent = `Step ${index} / ${commands.length}`;
+        run.textContent = this.timer ? "Pause" : finished ? "Replay" : "Run";
+        step.disabled = finished;
+        cells.forEach((cell, i) =>
+          cell.classList.toggle("robot", positions.includes(i))
+        );
+        const coords = positions.map(
+          i => `row ${Math.floor(i / width) + 1}, column ${(i % width) + 1}`
+        );
+        board.setAttribute(
+          "aria-label",
+          `${count.textContent}. ${status}. Robots at ${coords.join(". ")}.`
+        );
+        message.textContent =
+          finished || this.timer
+            ? status
+            : `Next move: ${names[commands[index]]}`;
+      };
+      const advance = () => {
+        const move = moves[commands[index++]];
+        positions = positions.map(i =>
+          cells[i + move].classList.contains("wall") ? i : i + move
+        );
+        if (index === commands.length) this.stop();
+        draw();
+      };
+      run.onclick = () => {
+        if (this.timer) this.stop();
+        else {
+          if (index === commands.length) {
+            positions = start;
+            index = 0;
+          }
+          this.timer = window.setInterval(advance, 440);
+        }
+        draw();
+      };
+      step.onclick = () => {
+        this.stop();
+        advance();
+      };
+      reset.onclick = () => {
+        this.stop();
+        positions = start;
+        index = 0;
+        draw();
+      };
+      this.querySelector<HTMLElement>(".controls")!.hidden = false;
+      draw();
+    }
+
+    stop() {
+      window.clearInterval(this.timer);
+      this.timer = undefined;
+    }
+
+    disconnectedCallback() {
+      this.stop();
+    }
+  }
+  customElements.define("robot-broadcast", RobotBroadcast);
+</script>
+
+<style>
+  robot-broadcast {
+    display: block;
+  }
+  .key,
+  .controls:not([hidden]) {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 2vw, 0.875rem);
+  }
+  .key span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .key span:last-child,
+  [role="status"] {
+    margin-inline-start: auto;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    margin-block: 1.25rem;
+    background: color-mix(in srgb, var(--blue), black 10%);
+  }
+  .board span,
+  i {
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+  }
+  i {
+    width: 1em;
+  }
+  .wall {
+    background: var(--ice);
+  }
+  .robot::after,
+  .shelter::before {
+    content: "";
+    grid-area: 1/1;
+    width: 62%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .shelter::before {
+    width: 88%;
+    background: transparent;
+    border: 2px solid white;
+    border-radius: 12%;
+  }
+  i.robot::after,
+  i.shelter::before {
+    width: 100%;
+  }
+  @media (width < 36rem) {
+    [role="status"] {
+      width: 100%;
+      margin-top: 0.25rem;
+    }
+    .board .shelter::before {
+      border-width: 1px;
+    }
+  }
+</style>

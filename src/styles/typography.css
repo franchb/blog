@@ -3,7 +3,49 @@
 @layer base {
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
-    @apply prose;
+    @apply prose font-book text-foreground;
+    font-size: clamp(1.125rem, 1.65vw, 1.25rem);
+    line-height: 1.62;
+    overflow-wrap: anywhere;
+    --tw-prose-bold: var(--foreground);
+    --tw-prose-quotes: var(--foreground);
+    --tw-prose-counters: var(--muted-foreground);
+    --tw-prose-captions: var(--muted-foreground);
+
+    :is(h2, h3, h4) {
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.16;
+    }
+
+    p {
+      margin-block: 1em;
+      text-wrap: pretty;
+    }
+
+    figure:not(.lifelines) {
+      margin-block: 1.75em;
+    }
+
+    figure :is(p, img) {
+      margin-block: 0;
+    }
+
+    figure figcaption {
+      @apply font-app text-muted-foreground text-sm;
+      margin-top: 0.625rem;
+      line-height: 1.5;
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: 0.25em;
+    }
+
+    .katex {
+      font-size: 1.05em;
+    }
 
     h1,
     h2,
@@ -21,14 +63,13 @@
     strong,
     ol,
     ul,
-    figcaption,
     table,
     code {
       @apply text-foreground;
     }
 
     a {
-      @apply text-foreground hover:text-accent wrap-break-word decoration-dashed underline-offset-4 focus-visible:no-underline;
+      @apply text-accent wrap-break-word underline-offset-4 hover:decoration-2 focus-visible:no-underline;
     }
 
     ul {
@@ -55,11 +96,8 @@
       }
     }
 
-    figcaption {
-      @apply opacity-75;
-    }
-
     table {
+      @apply font-app text-sm;
       th,
       td {
         @apply border-border border p-2;
@@ -94,11 +132,20 @@
     }
 
     code {
-      @apply bg-muted/75 text-foreground rounded p-1 wrap-break-word before:content-none after:content-none;
+      @apply bg-muted/75 text-foreground rounded px-1 py-0.5 font-mono wrap-break-word before:content-none after:content-none;
+      font-size: 0.8em;
+      font-weight: 400;
     }
 
     .astro-code code {
-      @apply flex-[1_0_100%] bg-inherit p-0;
+      @apply flex-[1_0_100%] bg-inherit p-0 text-sm;
+    }
+
+    /* Let long Shiki filenames wrap above the code, clear of Copy. */
+    .astro-code > span.absolute {
+      max-width: calc(100% - 5.5rem);
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     blockquote {
@@ -142,5 +189,12 @@
     .highlighted-word {
       @apply border-border rounded-sm border px-0.5 py-px;
     }
+  }
+}
+
+/* A wrapped label needs more space than the transformer's one-line padding. */
+@media (width < 30rem) {
+  .astro-code:has(> span.absolute) {
+    padding-block-start: 2.5rem;
   }
 }

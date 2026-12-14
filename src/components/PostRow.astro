@@ -1,0 +1,88 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { adventDay } from "@/utils/adventOfCode";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { resolveTimezone } from "@/utils/resolveTimezone";
+import { toTransitionName } from "@/utils/toTransitionName";
+import config from "@/config";
+
+type Props = { post: CollectionEntry<"posts">; published?: boolean };
+const {
+  post: { id, filePath, data },
+} = Astro.props;
+const day = adventDay(Astro.props.post);
+const title = day?.title ?? data.shortTitle ?? data.title;
+const category = day
+  ? `Lean / Day ${day.day}`
+  : data.tags[0]?.replaceAll("-", " ");
+const date = Astro.props.published
+  ? data.pubDatetime
+  : (data.modDatetime ?? data.pubDatetime);
+const formatted = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "medium",
+  timeZone: resolveTimezone(data.timezone ?? config.site.timezone),
+}).format(date);
+---
+
+<li>
+  <a
+    href={getPostUrl(id, filePath, Astro.currentLocale)}
+    aria-label={data.title}
+  >
+    <time datetime={date.toISOString()}>{formatted}</time>
+    <span class="font-book" transition:name={toTransitionName(id)}>
+      {title}
+    </span>
+    <small>{category}</small>
+  </a>
+</li>
+
+<style>
+  a {
+    display: grid;
+    grid-template-columns: 6rem 1fr auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  time,
+  small {
+    font-size: 0.8125rem;
+    letter-spacing: normal;
+  }
+  time {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  small {
+    color: var(--accent);
+  }
+  small::first-letter {
+    text-transform: uppercase;
+  }
+  span {
+    font-size: clamp(1.125rem, 2.3vw, 1.4375rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+  a:hover span {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (width < 43rem) {
+    a {
+      grid-template-columns: 1fr auto;
+      padding-block: 0.8rem;
+    }
+    time {
+      order: 1;
+      font-size: 0.75rem;
+    }
+    small {
+      display: none;
+    }
+  }
+</style>

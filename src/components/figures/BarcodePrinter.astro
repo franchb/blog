@@ -1,0 +1,164 @@
+---
+import Proof from "./Proof.astro";
+const code = "o??v???y";
+import { waypointColors } from "./waypointColors";
+---
+
+<Proof id="barcode-printer" title="How short can the printer word be?">
+  <barcode-printer data-barcode={code}>
+    <label class="proof-meta">
+      Period <span data-length>5</span>
+      <input
+        type="range"
+        min="1"
+        max={code.length}
+        value="5"
+        aria-label="Printer word length"
+      />
+    </label>
+    <div class="strip proof-meta">
+      {Array.from(code, color => (
+        <div>
+          <span data-color={color}>{color}</span>
+          <span data-slot></span>
+          <span data-print></span>
+        </div>
+      ))}
+    </div>
+    <div class="legend">Each number is a slot in the repeating word.</div>
+    <div class="slots">
+      {Array.from(code, (_, i) => (
+        <label hidden>
+          Slot {i}
+          <select>
+            {waypointColors.map(({ name: color }) => (
+              <option
+                value={color[0]}
+                selected={color === (i === 1 ? "violet" : "orange")}
+              >
+                {color}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+    </div>
+    <div role="status"></div>
+  </barcode-printer>
+</Proof>
+
+<script>
+  import { waypointColors } from "./waypointColors";
+  class BarcodePrinter extends HTMLElement {
+    connectedCallback() {
+      const code = this.dataset.barcode!;
+      const slider = this.querySelector("input")!;
+      const slots = this.querySelectorAll<HTMLElement>("[data-slot]");
+      const printed = this.querySelectorAll<HTMLElement>("[data-print]");
+      const choices = this.querySelectorAll("select");
+      const colors = new Map(
+        waypointColors.map(color => [color.name[0], color])
+      );
+      const status = this.querySelector("[role=status]")!;
+      const draw = () => {
+        const period = slider.valueAsNumber;
+        this.querySelector("[data-length]")!.textContent = String(period);
+        const required = Array.from(
+          { length: period },
+          () => new Set<string>()
+        );
+        Array.from(code).forEach((mark, i) => {
+          if (mark !== "?") required[i % period].add(mark);
+        });
+        const conflict = required.findIndex(marks => marks.size > 1);
+        const word = required.map(
+          (marks, i) => [...marks][0] ?? choices[i].value
+        );
+        choices.forEach((choice, i) => {
+          choice.parentElement!.hidden =
+            conflict !== -1 || i >= period || required[i].size > 0;
+        });
+        slots.forEach((slot, i) => {
+          const index = i % period;
+          slot.textContent = String(index);
+          const clash = required[index].size > 1;
+          const mark = clash ? "!" : word[index];
+          printed[i].textContent = mark;
+          printed[i].dataset.color = mark;
+          printed[i].style.backgroundColor = colors.get(mark)?.ink ?? "";
+        });
+        const free = required.filter(marks => marks.size === 0).length;
+        status.textContent =
+          conflict !== -1
+            ? `Slot ${conflict} needs ${[...required[conflict]].map(mark => colors.get(mark)?.name).join(" and ")} at once. This period cannot work.`
+            : `${free} free slots give ${colors.size ** free} possible words. ${word.join("")} prints ${Array.from(code, (_, i) => word[i % period]).join("")}.`;
+      };
+      this.oninput = draw;
+      draw();
+    }
+  }
+  customElements.define("barcode-printer", BarcodePrinter);
+</script>
+
+<style>
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: clamp(0.2rem, 1vw, 0.6rem);
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+  .strip span {
+    display: block;
+    line-height: 2.25;
+  }
+  [data-slot],
+  .legend {
+    color: var(--ice);
+  }
+  [data-color] {
+    background: rgb(0 0 0 / 20%);
+    border-radius: 0.3rem;
+  }
+  [data-print] {
+    color: #102250;
+    font-weight: 700;
+  }
+  [data-color="!"] {
+    color: white;
+    background: repeating-linear-gradient(
+      -45deg,
+      #9a2142 0 5px,
+      #781637 5px 10px
+    );
+  }
+  .legend {
+    font-size: 0.875rem;
+    margin: 0.5rem 0 1rem;
+  }
+  .slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    gap: 0.6rem;
+  }
+  .slots label {
+    font-size: 0.875rem;
+  }
+  select {
+    display: block;
+    font-size: 1rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+    background: white;
+    color: var(--blue);
+    border-radius: 0.45rem;
+    margin: 0.25rem 0;
+    color-scheme: light;
+    cursor: pointer;
+  }
+  [role="status"] {
+    margin-top: 1rem;
+    overflow-wrap: anywhere;
+  }
+</style>

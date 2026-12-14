@@ -5,11 +5,12 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import Layout from "@/layouts/Layout.astro";
+import AdventSeriesRow from "@/components/AdventSeriesRow.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
-import Card from "@/components/Card.astro";
+import PostRow from "@/components/PostRow.astro";
 import { postFilter } from "@/utils/postFilter";
 import { resolveTimezone } from "@/utils/resolveTimezone";
 import { getPostsByGroupCondition } from "./_utils/getPostsByGroupCondition";
@@ -47,6 +48,7 @@ const publishDate = (post: CollectionEntry<"posts">) =>
   <Breadcrumb />
 
   <Main pageTitle={t.pages.archivesTitle} pageDesc={t.pages.archivesDesc}>
+    <AdventSeriesRow {posts} class="mb-4" />
     {Object.entries(
       getPostsByGroupCondition(filteredPosts, post => publishDate(post).year())
     )
@@ -63,9 +65,9 @@ const publishDate = (post: CollectionEntry<"posts">) =>
           )
             .sort(([monthA], [monthB]) => Number(monthB) - Number(monthA))
             .map(([month, monthGroup]) => (
-              <div class="flex flex-col sm:flex-row">
-                <div class="mt-6 min-w-36 text-lg sm:my-6">
-                  <span class="font-bold">
+              <div class="mb-8">
+                <div class="mt-6 mb-2 text-xl font-book italic">
+                  <span>
                     {monthFormatter.format(
                       new Date(2000, Number(month) - 1, 1)
                     )}
@@ -86,7 +88,7 @@ const publishDate = (post: CollectionEntry<"posts">) =>
                         )
                     )
                     .map(data => (
-                      <Card {...data} />
+                      <PostRow post={data} published />
                     ))}
                 </ul>
               </div>

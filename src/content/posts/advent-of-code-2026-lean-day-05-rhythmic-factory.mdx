@@ -10,6 +10,8 @@ tags:
 description: "Two button sequences leave a microwave displaying 99. How much of their history can a Lean solver forget when it has three presses, or as many as it likes?"
 ---
 
+import MicrowaveKeys from "@/components/figures/MicrowaveKeys.astro";
+
 I can make the example microwave display 99 by pressing `[9]` twice. There's a stranger route. Press `[9]`, then `[oct]`. Nine in octal is written `11`, so those are the digits now on the screen. Press `[1->9]` to replace both ones with nines. Same 99.
 
 Day 5 asks for the sum of all the numbers I can put on that screen, starting from zero. Both routes earn me a single contribution of 99. But there's one difference I can't throw away yet. With a budget of three presses, the first route leaves me time to append another nine and reach 999. The second route has spent its last press. [Rhythmic Factory puzzle][puzzle] · [Day 4 in Lean][day4]
@@ -26,6 +28,8 @@ After one press on the example keypad, the only possible displays are 0 and 9. F
 | `[1->9]` |                              9 |
 | `[oct]`  |                             11 |
 | `[bksp]` |                              0 |
+
+<MicrowaveKeys />
 
 Four of these displays are new. Division rounds down, and backspace on a one-digit number returns to zero. At this point I know exactly which six values can still serve as the starting point for my third press.
 

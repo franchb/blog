@@ -10,6 +10,8 @@ tags:
 description: "Four accumulator values can still reach item 2026 after line 8. One is impossible to reach. Counting the origins of the other three solves the warehouse puzzle."
 ---
 
+import WarehouseOrigins from "@/components/figures/WarehouseOrigins.astro";
+
 What value does the warehouse program need just before its last line? The line subtracts 359 and I want the answer 2026, so I write down 2385. One line earlier my pencil forks. The instruction reflects the accumulator about a midpoint, but only if its value is below 2385.
 
 ```text
@@ -32,6 +34,8 @@ For Part 2, a location may be any integer. I stop after line 8 and ask two quest
 The zero is worth a look. Line 8 adds one when the register is strictly above 2380. Input 2380 stays at 2380 and input 2381 advances to 2382. A register set to 2381 _could_ finish at 2026, yet nobody starting at the warehouse entrance can arrive at 2381 on line 8. Adding the four entries gives **40** starting locations. [Public program][example]
 
 I can move my pencil mark down one line. Line 9 sends 2380 to 2385, where its eight origins join the sixteen already there. Value 2384 keeps its sixteen. Now the calculation is $16+24=40$. Why should the two pencil marks agree?
+
+<WarehouseOrigins />
 
 ## The same count at any line
 

@@ -10,6 +10,8 @@ tags:
 description: "The clues leave 109 locations free. A four-line example shows how row reduction and a Lean proof can still pin down the barrel."
 ---
 
+import FreeLocations from "@/components/figures/FreeLocations.astro";
+
 The Elves buried a barrel under a giant X. My input even tells me that `X is -84,-101 from DNNBJ`. That would settle it if I knew where DNNBJ was. I had just used the same list of clues to find a shovel. Why couldn't I follow the instructions a second time? [Lava Flows puzzle][puzzle] · [Day 6 in Lean][day6]
 
 ## Following the shovel clues
@@ -50,6 +52,8 @@ X &= A+d = (8,6).
 $$
 
 That puts B at $(14,2)$. Its midpoint with $(2,10)$ really is $(8,6)$. Now put G and H together anywhere you please. You have a different map of the clues and the same barrel.
+
+<FreeLocations />
 
 ## How Lean checks that the barrel stays put
 

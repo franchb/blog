@@ -10,6 +10,8 @@ tags:
 description: "Three lights are two wires from the same corner. A second corner tells them apart and gives a Lean solver coordinates for an entire airfield."
 ---
 
+import AirfieldLights from "@/components/figures/AirfieldLights.astro";
+
 Start at light 4 in the example airfield and follow exactly two wires without turning back. You can end up at light 2, 6, or 3. One is the center of the grid. How could you tell which one if all you had was the wiring list?
 
 ```text
@@ -38,6 +40,8 @@ y &= \frac{a+b-w}{2}.
 $$
 
 Light 1 makes a good check on the signs. Starting at 4, I reach it in one step. Starting at 2, it takes three. With $w=2$, the formula puts light 1 at $(0,1)$, directly below 4. For light 6 the readings are two and two, which gives $(1,1)$.
+
+<AirfieldLights />
 
 ## What Lean checks about the map
 

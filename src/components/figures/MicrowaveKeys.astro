@@ -1,0 +1,130 @@
+---
+import Proof from "./Proof.astro";
+const keys = [
+  ["9", "Append 9"],
+  ["×9", "Multiply by 9"],
+  ["÷2", "Divide by 2 and round down"],
+  ["1→9", "Replace every 1 with 9"],
+  ["oct", "Show the octal digits"],
+  ["bksp", "Delete the last digit"],
+];
+---
+
+<Proof id="microwave-keys" title="Two routes to 99">
+  <microwave-keys class="proof-split">
+    <div>
+      <div class="screen proof-meta">
+        <span data-budget>3 presses left</span>
+        <output aria-label="Microwave display">0</output>
+      </div>
+      <div class="keys">
+        {keys.map(([label, name]) => (
+          <button
+            type="button"
+            data-key={label}
+            aria-label={`${label} — ${name}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div>
+      <div class="proof-meta path" data-path></div>
+      <div role="status"></div>
+      <div class="proof-actions">
+        <button type="button" data-undo>
+          Undo
+        </button>
+        <button type="button" data-reset>
+          Reset
+        </button>
+      </div>
+    </div>
+  </microwave-keys>
+</Proof>
+
+<script>
+  class MicrowaveKeys extends HTMLElement {
+    connectedCallback() {
+      const actions: Record<string, (x: number) => number> = {
+        "9": x => x * 10 + 9,
+        "×9": x => x * 9,
+        "÷2": x => Math.floor(x / 2),
+        "1→9": x => Number(String(x).replaceAll("1", "9")),
+        oct: x => Number(x.toString(8)),
+        bksp: x => Math.floor(x / 10),
+      };
+      const keys = this.querySelectorAll<HTMLButtonElement>(".keys button");
+      const undo = this.querySelector<HTMLButtonElement>("[data-undo]")!;
+      const reset = this.querySelector<HTMLButtonElement>("[data-reset]")!;
+      const history = [0];
+      const draw = () => {
+        const left = 4 - history.length;
+        const value = history.at(-1)!;
+        this.querySelector("output")!.value = String(value);
+        this.querySelector("[data-budget]")!.textContent =
+          `${left} ${left === 1 ? "press" : "presses"} left`;
+        this.querySelector("[data-path]")!.textContent = history.join(" → ");
+        this.querySelector("[role=status]")!.textContent =
+          value === 99
+            ? left
+              ? "You reached 99 with one press left. Try appending 9."
+              : "You reached 99 on the last press. Try 9 twice instead."
+            : left === 0
+              ? value === 999
+                ? "Three nines reach 999."
+                : "No presses left. Undo a press or start again."
+              : "Reach 99 by pressing 9 twice, or try 9, oct and 1→9.";
+        keys.forEach(key => (key.disabled = left === 0));
+        undo.disabled = reset.disabled = history.length === 1;
+      };
+      keys.forEach(key => {
+        const press = actions[key.dataset.key!];
+        key.onclick = () => {
+          history.push(press(history.at(-1)!));
+          draw();
+        };
+      });
+      undo.onclick = () => {
+        history.pop();
+        draw();
+      };
+      reset.onclick = () => {
+        history.length = 1;
+        draw();
+      };
+      draw();
+    }
+  }
+  customElements.define("microwave-keys", MicrowaveKeys);
+</script>
+
+<style>
+  .screen {
+    background: rgb(0 0 0 / 19%);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  output {
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1.25;
+  }
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+  .path {
+    color: var(--gold);
+  }
+  [role="status"] {
+    margin: 0.6rem 0 1rem;
+    min-height: 3em;
+  }
+</style>

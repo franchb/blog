@@ -50,10 +50,7 @@ const rssHref = getAssetPath("rss.xml");
     <meta name="generator" content={Astro.generator} />
 
     <!-- Font -->
-    <Font
-      cssVariable="--font-google-sans-code"
-      preload={[{ subset: "latin", weight: 400, style: "normal" }]}
-    />
+    <Font cssVariable="--font-google-sans-code" preload={false} />
 
     <!-- Primary meta -->
     <title>{title}</title>
@@ -127,6 +124,13 @@ const rssHref = getAssetPath("rss.xml");
     <slot />
     <script>
       import "@/scripts/theme";
+
+      document.addEventListener("astro:page-load", () => {
+        const backUrl = document.querySelector<HTMLElement>(
+          "#main-content[data-backurl]"
+        )?.dataset.backurl;
+        if (backUrl) sessionStorage.setItem("backUrl", backUrl);
+      });
     </script>
     <CustomBodyEnd />
   </body>

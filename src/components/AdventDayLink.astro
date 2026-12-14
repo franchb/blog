@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a"> & { preview?: string };
+const { preview, ...attributes } = Astro.props;
+---
+
+<a {...attributes} data-day-link>
+  <slot />
+  <span class="day-title" aria-hidden="true" hidden>
+    {preview}
+  </span>
+</a>
+
+<script>
+  import "@/scripts/adventDays";
+</script>
+
+<style>
+  a {
+    position: relative;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .day-title {
+    position: absolute;
+    bottom: 100%;
+    z-index: 10;
+    width: max-content;
+    max-width: min(19rem, 100vw - 2rem);
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.35rem;
+    background: var(--foreground);
+    color: var(--background);
+    font: 400 1rem/1.3 var(--font-book);
+    text-align: center;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .day-title.below {
+    bottom: auto;
+    top: 100%;
+  }
+</style>

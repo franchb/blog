@@ -42,7 +42,7 @@ jobs:
           status=0
           ./lychee --config lychee.toml --no-progress \
             --format markdown --output lychee-report.md \
-            'src/content/posts/**/*.md' || status=$?
+            'src/content/posts/**/*.md' 'src/content/posts/**/*.mdx' || status=$?
           cat lychee-report.md >> "$GITHUB_STEP_SUMMARY"
           cat lychee-report.md
           exit "$status"

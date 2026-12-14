@@ -1,5 +1,6 @@
 ---
 title: "The Domain Before the Software: Dines Bjørner"
+shortTitle: "The Domain Before the Software"
 author: franchb
 pubDatetime: 2026-12-09T08:00:00Z
 featured: false

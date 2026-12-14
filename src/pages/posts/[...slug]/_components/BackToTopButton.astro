@@ -62,6 +62,7 @@ const items = withToc ? buildTocTree(headings) : [];
     const progress = fab?.querySelector<HTMLElement>(".post-fab-progress");
     const popover = document.getElementById("toc-popover");
     const sideToc = document.querySelector<HTMLElement>(".toc-side > nav");
+    const figures = Array.from(document.querySelectorAll("#article .proof"));
     if (!fab || !button || !progress) return;
 
     const scrollToTop = () => {
@@ -113,7 +114,17 @@ const items = withToc ? buildTocTree(headings) : [];
       progress!.style.setProperty("--progress", `${ratio * 100}%`);
 
       // A TOC button is useful from the start; back to top only once scrolled.
-      const isVisible = opensToc || ratio > 0.3;
+      // Keep the floating control off interactive figures on narrow screens.
+      // offsetTop ignores the slide transition, so hiding cannot change the test.
+      const coversFigure = figures.some(figure => {
+        const rect = figure.getBoundingClientRect();
+        return (
+          rect.right > fab!.offsetLeft &&
+          rect.bottom > fab!.offsetTop &&
+          rect.top < fab!.offsetTop + fab!.offsetHeight
+        );
+      });
+      const isVisible = (opensToc || ratio > 0.3) && !coversFigure;
       if (isVisible !== lastVisible) {
         fab!.toggleAttribute("data-visible", isVisible);
         lastVisible = isVisible;
@@ -162,6 +173,14 @@ const items = withToc ? buildTocTree(headings) : [];
     opacity: 1;
     translate: 0;
     visibility: visible;
+  }
+  .post-fab:not([data-visible]) {
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .post-fab {
+      transition: none;
+    }
   }
   .post-fab-btn {
     position: relative;

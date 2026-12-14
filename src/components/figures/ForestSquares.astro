@@ -1,0 +1,115 @@
+---
+import Proof from "./Proof.astro";
+const trees = [
+  [0, 0],
+  [3, 0],
+  [6, 0],
+  [0, 3],
+  [3, 3],
+  [6, 3],
+  [0, 6],
+  [3, 6],
+  [6, 6],
+];
+const squares = [
+  { name: "Upper left", corners: [0, 1, 4, 3] },
+  { name: "Upper right", corners: [1, 2, 5, 4] },
+  { name: "Lower left", corners: [3, 4, 7, 6] },
+  { name: "Lower right", corners: [4, 5, 8, 7] },
+  { name: "Outer", corners: [0, 2, 8, 6] },
+  { name: "Tilted", corners: [1, 5, 7, 3] },
+];
+---
+
+<Proof id="forest-squares" title="Six squares among nine trees">
+  <fieldset>
+    <legend class="sr-only">Choose a square to trace</legend>
+    <div class="squares">
+      {squares.map(({ name, corners }, i) => (
+        <label>
+          <input
+            class="sr-only"
+            type="radio"
+            name="forest-square"
+            checked={i === 5}
+          />
+          <span class="choice">{name}</span>
+          <svg viewBox="-1 -1 8 8" aria-hidden="true">
+            <polygon points={corners.map(j => trees[j].join(",")).join(" ")} />
+            {trees.map(([x, y], j) => (
+              <circle
+                cx={x}
+                cy={y}
+                r=".17"
+                fill={corners.includes(j) ? "var(--gold)" : "var(--ice)"}
+              />
+            ))}
+            <text x="3" y="-.4">
+              A
+            </text>
+            <text x="6.6" y="3.18">
+              B
+            </text>
+            <text x="3" y="6.8">
+              C
+            </text>
+            <text x="-.6" y="3.18">
+              D
+            </text>
+          </svg>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+</Proof>
+
+<style>
+  .squares {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    gap: 0.6rem;
+    padding-inline-start: 50%;
+    min-height: 16rem;
+  }
+  .choice {
+    width: 100%;
+    text-align: center;
+  }
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    translate: 0 -50%;
+    width: 45%;
+    max-height: 100%;
+    pointer-events: none;
+  }
+  input:not(:checked) ~ svg {
+    display: none;
+  }
+  polygon {
+    stroke: var(--gold);
+    stroke-width: 0.08;
+    fill: var(--gold);
+    fill-opacity: 0.16;
+  }
+  text {
+    fill: white;
+    font-size: 0.5px;
+    text-anchor: middle;
+  }
+  @media (width < 43rem) {
+    .squares {
+      padding: 14rem 0 0;
+    }
+    svg {
+      top: 0;
+      left: 50%;
+      translate: -50% 0;
+      height: 13rem;
+      width: 100%;
+    }
+  }
+</style>

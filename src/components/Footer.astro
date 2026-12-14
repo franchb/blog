@@ -1,30 +1,38 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import Socials from "./Socials.astro";
 import { useTranslations } from "@/i18n";
+import { getAssetPath } from "@/utils/withBase";
+import config from "@/config";
 
 type Props = {
   noMarginTop?: boolean;
 } & HTMLAttributes<"footer">;
 
 const { noMarginTop = false, class: className, ...attrs } = Astro.props;
-
-const t = useTranslations(Astro.currentLocale);
-const currentYear = new Date().getFullYear();
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
 ---
 
 <footer
-  class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
+  class:list={[
+    "journal-layout pt-12 text-sm text-muted-foreground",
+    { "mt-auto": !noMarginTop },
+    className,
+  ]}
   {...attrs}
 >
-  <div class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4">
+  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t py-5">
+    <span>© {new Date().getFullYear()} Ilya Rusin</span>
+    <nav
+      aria-label="More"
+      class="flex items-center gap-5 [&>a]:py-3 [&>a]:hover:underline"
+    >
+      <a href={getRelativeLocaleUrl(locale, "posts")}>{t.nav.posts}</a>
+      <a href={getRelativeLocaleUrl(locale, "tags")}>{t.nav.tags}</a>
+      <a href={getAssetPath("rss.xml")}>RSS</a>
+    </nav>
     <Socials />
-    <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>
-        {t.footer.copyright} &#169; {currentYear}
-      </span>
-      <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
-      <span>{t.footer.allRightsReserved}</span>
-    </div>
   </div>
 </footer>

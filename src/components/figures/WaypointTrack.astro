@@ -1,0 +1,171 @@
+---
+import Proof from "./Proof.astro";
+import { waypointColors } from "./waypointColors";
+const phases = waypointColors.map(color => color.name[0]).join("");
+---
+
+<Proof id="waypoint-track" title="When blue follows blue">
+  <waypoint-track data-phases={phases}>
+    <div class="track proof-meta" aria-hidden="true">
+      {waypointColors.map(({ name, ink }) => (
+        <span style={`--paint:${ink}`}>{name[0]}</span>
+      ))}
+      {Array.from({ length: 18 }, (_, i) => (
+        <span
+          data-pos={i}
+          style={`--paint:${waypointColors[i % waypointColors.length].ink}`}
+        >
+          {i}
+        </span>
+      ))}
+    </div>
+    <div class="prompt">Choose an instruction to see the next stop.</div>
+    <div class="instructions" role="group" aria-label="Select an instruction">
+      <button type="button" data-start>
+        Start
+      </button>
+      {["orange", "blue", "blue", "violet", "blue"].map(color => (
+        <button type="button" data-color={color}>
+          {color[0]}
+        </button>
+      ))}
+    </div>
+    <label>
+      <input type="checkbox" checked /> Include the second blue
+    </label>
+    <div role="status"></div>
+  </waypoint-track>
+</Proof>
+
+<script>
+  class WaypointTrack extends HTMLElement {
+    connectedCallback() {
+      const buttons = Array.from(this.querySelectorAll("button"));
+      const cells = this.querySelectorAll<HTMLElement>("[data-pos]");
+      const repeat = this.querySelector("input")!;
+      const status = this.querySelector("[role=status]")!;
+      const phases = this.dataset.phases!;
+      const period = phases.length;
+      let selected = 3;
+      const draw = () => {
+        let position = 0;
+        let start = 0;
+        let instruction = 0;
+        buttons.forEach((button, i) => {
+          button.hidden = i === 3 && !repeat.checked;
+          if (button.hidden) return;
+          button.setAttribute("aria-pressed", String(selected === i));
+          if (i === 0) return;
+          const color = button.dataset.color!;
+          button.setAttribute(
+            "aria-label",
+            `Instruction ${++instruction}, ${color}`
+          );
+          if (i > selected) return;
+          start = position;
+          // Even a matching phase advances a full lap.
+          position +=
+            (phases.indexOf(color[0]) - (position % period) + period) %
+              period || period;
+        });
+        cells.forEach((cell, i) => {
+          cell.classList.toggle("passed", i >= start && i < position);
+          cell.classList.toggle("here", i === position);
+        });
+        const distance = position - start;
+        status.textContent =
+          selected === 0
+            ? "The robot starts at position 0 on red."
+            : `From ${start} to ${position} in ${distance} ${distance === 1 ? "step" : "steps"}.` +
+              (distance === period ? " Repeating blue takes a full lap." : "");
+      };
+      buttons.forEach(
+        (button, i) =>
+          (button.onclick = () => {
+            selected = i;
+            draw();
+          })
+      );
+      repeat.onchange = () => {
+        selected = buttons.length - 1;
+        draw();
+      };
+      draw();
+    }
+  }
+  customElements.define("waypoint-track", WaypointTrack);
+</script>
+
+<style>
+  .track {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.35rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+  }
+  .track span {
+    color: var(--paint);
+    padding: 0.35rem 0;
+    border-radius: 0.35rem;
+    text-transform: uppercase;
+  }
+  .track [data-pos] {
+    color: white;
+    border-top: 3px solid var(--paint);
+    background: rgb(0 0 0 / 13%);
+  }
+  .track .passed {
+    background: rgb(255 255 255 / 20%);
+  }
+  .track .here {
+    background: var(--paint);
+    color: #102250;
+    outline: 2px solid white;
+    outline-offset: 1px;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    margin-block: 0.45rem;
+    cursor: pointer;
+  }
+  input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--gold);
+  }
+  input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .prompt {
+    margin-bottom: 0.6rem;
+  }
+  .instructions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .instructions button[hidden] {
+    display: none;
+  }
+  [role="status"] {
+    min-height: 2.9em;
+  }
+  @media (width < 26rem) {
+    .instructions {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.375rem;
+    }
+    waypoint-track:has(input:not(:checked)) .instructions {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    [data-start] {
+      grid-column: 1/-1;
+    }
+  }
+</style>

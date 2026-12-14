@@ -10,6 +10,8 @@ tags:
 description: "Three surviving colors force a five-instruction program but leave 36 ways to write it. A second puzzle asks what happens when the printer never resets."
 ---
 
+import BarcodePrinter from "@/components/figures/BarcodePrinter.astro";
+
 Only orange, violet, and yellow are still legible on the damaged barcode `o??v???y`. The printer takes a word of colors, repeats it, and stops after eight marks. It charges for each instruction in the word. How much must I pay to reproduce the three colors I can see?
 
 Five instructions buy the repair. At that price I have **36 different words** to choose from. Working out where that freedom comes from gave me the Lean proof for Day 4. [Perilous Pier puzzle][puzzle] · [Day 3 in Lean][day3]
@@ -28,6 +30,8 @@ slot at 5    0 1 2 3 4 0 1 2
 At four, slot 3 would have to print violet and yellow. The other short lengths fail for the same reason. Orange and violet sit three positions apart, ruling out periods 1 and 3. Violet and yellow sit four apart, ruling out 2 and 4. Any period dividing the distance between two different visible colors puts them in the same slot.
 
 At five, I can write the word as `o_yv_`. Slots 1 and 4 have no visible mark to answer to. Each can hold any of six colors, independently, so there are $6^2=36$ shortest words. One is `ovyvo`, which prints `ovyvoovy`.
+
+<BarcodePrinter />
 
 ## What Lean has to prove
 
